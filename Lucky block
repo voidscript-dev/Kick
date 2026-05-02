@@ -1,0 +1,107 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Kick a lucky block | Void script",
+   LoadingTitle = "Void Script",
+   LoadingSubtitle = "by BrayserX",
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = "VoidKickConfig"
+   },
+   Theme = "Amber"
+})
+
+local FarmTab = Window:CreateTab("Farm", 4483362458)
+local CreatorTab = Window:CreateTab("CREATOR", 4483362458)
+
+local autoKick = false
+local autoCollect = false
+local autoSpeed1 = false
+local autoSpeed3 = false
+
+local function walkTo(targetPos)
+    local player = game.Players.LocalPlayer
+    local character = player.Character
+    if character and character:FindFirstChild("Humanoid") then
+        character.Humanoid:MoveTo(targetPos)
+    end
+end
+
+FarmTab:CreateToggle({
+   Name = "Auto kick lucky block",
+   CurrentValue = false,
+   Flag = "Toggle1",
+   Callback = function(Value)
+      autoKick = Value
+      task.spawn(function()
+         while autoKick do
+            walkTo(Vector3.new(700, 2, 232))
+            game:GetService("ReplicatedStorage").Shared.Packages.Network.rev_KickEvent:FireServer(1)
+            task.wait(1)
+         end
+      end)
+   end,
+})
+
+FarmTab:CreateToggle({
+   Name = "Collect all money brainrot",
+   CurrentValue = false,
+   Flag = "Toggle2",
+   Callback = function(Value)
+      autoCollect = Value
+      task.spawn(function()
+         while autoCollect do
+            for i = 1, 50 do
+               game:GetService("ReplicatedStorage").Shared.Packages.Network.rev_B_Collect:FireServer(i)
+            end
+            task.wait(1)
+         end
+      end)
+   end,
+})
+
+FarmTab:CreateToggle({
+   Name = "Auto +1 speed buy",
+   CurrentValue = false,
+   Flag = "Toggle3",
+   Callback = function(Value)
+      autoSpeed1 = Value
+      task.spawn(function()
+         while autoSpeed1 do
+            game:GetService("ReplicatedStorage").Shared.Packages.Network.rev_SPEED_UPGRADE:FireServer(1)
+            task.wait(1)
+         end
+      end)
+   end,
+})
+
+FarmTab:CreateToggle({
+   Name = "Auto +3 speed buy",
+   CurrentValue = false,
+   Flag = "Toggle4",
+   Callback = function(Value)
+      autoSpeed3 = Value
+      task.spawn(function()
+         while autoSpeed3 do
+            game:GetService("ReplicatedStorage").Shared.Packages.Network.rev_SPEED_UPGRADE:FireServer(3)
+            task.wait(1)
+         end
+      end)
+   end,
+})
+
+CreatorTab:CreateButton({
+   Name = "Discord (Copy Link)",
+   Callback = function()
+      setclipboard("https://discord.gg/Q3U6PDp8xM")
+      Rayfield:Notify({
+         Title = "Copied!",
+         Content = "Discord link copied to clipboard.",
+         Duration = 3,
+         Image = 4483362458,
+      })
+   end,
+})
+
+CreatorTab:CreateLabel("Creator: BrayserX")
+
